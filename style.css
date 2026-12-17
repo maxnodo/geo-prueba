@@ -22,3 +22,14 @@ summary{cursor:pointer;color:#5829b8;font-size:14px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f3fc;padding:10px;border-radius:10px}
 #count,.small{font-size:14px;margin:9px 0 0}
 footer{color:#196755}
+.streets{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer}
+#streets{width:20px;height:20px;margin:0;accent-color:#602fd0;flex:none}
+#privacy{margin:5px 0}
+#map{height:clamp(250px,36vh,340px);margin-top:12px;border-radius:16px;border:1px solid #d5cdec;background-color:#f5f3fd;background-image:linear-gradient(#dad5ed 1px,transparent 1px),linear-gradient(90deg,#dad5ed 1px,transparent 1px);background-size:28px 28px;background-position:center;isolation:isolate}
+#mapError:empty{display:none}
+#mapError{font-size:14px;color:#823d08}
+.tools{display:flex;gap:8px;margin-bottom:20px}
+.tools>*{font-size:14px;padding:10px 6px;min-width:0}
+.pin{display:grid;place-items:center;border:2px solid white;color:white;background:#443869;border-radius:50%;box-shadow:0 2px 6px #211a4266;font:bold 14px system-ui}
+.pin.latest{background:#7132eb;box-shadow:0 0 0 6px #7736f434,0 2px 6px #211a4266}
+#map .leaflet-control-attribution{font-size:10px}

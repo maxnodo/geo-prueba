@@ -2,11 +2,13 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; form-action 'none'; base-uri 'none'">
 <title>Punto de prueba · Registro de campo</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="leaflet/leaflet.js"></script>
+<script defer src="app.js?v=2"></script>
 <main>
 <header><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 3v9m0 24v9M3 24h9m24 0h9"/><circle cx="24" cy="24" r="5" fill="white"/></svg> REGISTRO DE CAMPO</header>
 <h1>Punto de prueba</h1>
@@ -14,12 +16,18 @@
 <form>
 <label for="environment">¿Dónde estás haciendo la prueba?</label>
 <select id="environment"><option value="exterior">Al aire libre</option><option value="interior">En un interior</option></select>
+<label class="streets"><input type="checkbox" id="streets" aria-describedby="privacy"> Mostrar calles de OpenStreetMap</label>
+<p class="small" id="privacy">Al activarlo, OpenStreetMap recibe tu IP y la zona visible. Sin activar, los puntos se muestran en una cuadrícula local.</p>
 <button id="save" disabled>Guardar con ubicación</button>
 </form>
 <noscript>Activá JavaScript para capturar tu ubicación.</noscript>
 <p id="status" role="status"></p>
 <section hidden id="result">
-<h2 tabindex="-1">Última ubicación</h2>
+<h2 tabindex="-1">Mapa de registros</h2>
+<div id="map" role="region" aria-label="Mapa de puntos guardados"></div>
+<p id="mapError" role="status"></p>
+<div class="tools"><button id="fit" class="secondary">Ver todos</button><select id="point" aria-label="Centrar en un registro"></select></div>
+<h2>Última ubicación</h2>
 <dl><dt>Latitud</dt><dd id="lat"></dd><dt>Longitud</dt><dd id="lon"></dd><dt>Precisión estimada</dt><dd id="accuracy"></dd><dt>Hora local</dt><dd id="time"></dd></dl>
 <details><summary>Ver JSON de la última captura</summary><pre></pre></details>
 <p id="count"></p>
@@ -27,6 +35,6 @@
 <button id="download" class="secondary">Descargar JSON</button>
 <button id="clear" class="text">Borrar registros de esta página</button>
 </section>
-<footer>Prueba local · Sin envío automático</footer>
+<footer>Registros solo en este dispositivo</footer>
 <p class="small">Los registros se pierden al recargar o cerrar. El archivo incluye coordenadas exactas. Compartilo solo con personas de confianza.</p>
 </main></html>
